@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Palette as RGB triplets so Tailwind can apply opacity (bg-rose/20 etc.). */
+:root {
+  --bg: 255 247 243;       /* warm cream */
+  --card: 255 255 255;
+  --ink: 74 43 63;         /* plum text */
+  --muted: 150 120 138;
+  --line: 240 226 228;
+  --blush: 251 221 222;    /* blush pink */
+  --rose: 232 106 133;     /* period accent */
+  --lav: 233 226 248;      /* soft lavender */
+  --lavdeep: 150 118 214;  /* ovulation */
+  --sage: 214 236 224;
+  --peach: 255 222 200;
+  --shadow: 190 120 140;
+  color-scheme: light;
+}
+
+:root.dark {
+  --bg: 31 24 30;
+  --card: 45 35 43;
+  --ink: 249 234 240;
+  --muted: 186 160 176;
+  --line: 66 52 62;
+  --blush: 92 48 62;
+  --rose: 240 120 148;
+  --lav: 62 52 90;
+  --lavdeep: 176 150 238;
+  --sage: 46 70 60;
+  --peach: 96 62 50;
+  --shadow: 0 0 0;
+  color-scheme: dark;
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+@layer components {
+  .card { @apply bg-card rounded-3xl shadow-soft p-5; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-bold transition active:scale-[.97] disabled:opacity-40 disabled:active:scale-100; }
+  .btn-primary { @apply btn bg-rose text-white; }
+  .btn-soft { @apply btn bg-blush text-ink; }
+  .btn-ghost { @apply btn bg-transparent text-rose; }
+  .btn-lav { @apply btn bg-lav text-ink; }
+  .pill { @apply inline-flex items-center gap-1.5 rounded-full border border-line px-3.5 py-2 text-sm font-semibold transition active:scale-95 select-none; }
+  .pill-on { @apply bg-rose border-rose text-white; }
+  .label { @apply text-xs font-bold uppercase tracking-wider text-muted; }
+  .h-display { @apply font-display font-semibold; }
+  .input { @apply w-full rounded-2xl border border-line bg-bg px-4 py-3 text-ink outline-none focus:border-rose; }
+}
+
+.safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 12px); }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }

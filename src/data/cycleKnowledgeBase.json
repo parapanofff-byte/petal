@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "phases": {
+    "menstrual": {
+      "emoji": "🩸",
+      "name": { "en": "Menstrual phase", "ru": "Менструальная фаза" },
+      "short": { "en": "Period", "ru": "Месячные" },
+      "days": { "en": "Days 1–5", "ru": "Дни 1–5" },
+      "hormones": {
+        "en": "Estrogen and progesterone are at their lowest. The uterine lining sheds, and prostaglandins make the uterus contract, which causes cramps.",
+        "ru": "Эстроген и прогестерон на минимуме. Слизистая матки отторгается, а простагландины вызывают сокращения матки — отсюда спазмы."
+      },
+      "herState": {
+        "en": "Physical pain, cramps, low energy and tiredness. She may want warmth, comfort food and quiet time.",
+        "ru": "Боль, спазмы, мало сил, усталость. Хочется тепла, вкусной еды и покоя."
+      },
+      "selfCare": [
+        { "en": "Use a heating pad on your lower belly or back", "ru": "Грелка на низ живота или поясницу" },
+        { "en": "Drink warm drinks and eat iron-rich foods", "ru": "Тёплое питьё и еда, богатая железом" },
+        { "en": "Gentle walks or stretching can ease cramps", "ru": "Лёгкая прогулка или растяжка снимают спазмы" }
+      ],
+      "quest": {
+        "title": { "en": "Comfort mode", "ru": "Режим заботы" },
+        "actions": [
+          { "en": "Bring a heating pad for her tummy 🔥", "ru": "Принеси грелку на животик 🔥" },
+          { "en": "Make her hot tea or warm water ☕", "ru": "Сделай горячий чай или тёплую воду ☕" },
+          { "en": "Bring lots of sweets: chocolate helps her mood and endorphins 🍫", "ru": "Принеси побольше сладкого: шоколад поднимает настроение 🍫" },
+          { "en": "Be extra gentle, understanding and affectionate 🤍", "ru": "Будь особенно нежным, понимающим и ласковым 🤍" },
+          { "en": "Take chores off her plate today", "ru": "Возьми бытовые дела на себя" }
+        ],
+        "avoid": [
+          { "en": "Don't plan big outings or long walks", "ru": "Не планируй больших выходов и долгих прогулок" },
+          { "en": "Don't joke about her being \"on her period\"", "ru": "Не шути про «эти дни»" }
+        ]
+      },
+      "shareLine": { "en": "Comfort mode: heating pad, tea, sweets and lots of gentleness.", "ru": "Режим заботы: грелка, чай, сладкое и много нежности." }
+    },
+    "follicular": {
+      "emoji": "🌱",
+      "name": { "en": "Follicular phase", "ru": "Фолликулярная фаза" },
+      "short": { "en": "Follicular", "ru": "Фолликулярная" },
+      "days": { "en": "Days 6–12", "ru": "Дни 6–12" },
+      "hormones": {
+        "en": "Estrogen rises steadily as follicles in the ovary mature. Rising estrogen lifts mood, energy and sociability.",
+        "ru": "Эстроген растёт по мере созревания фолликулов. Это поднимает настроение, энергию и желание общаться."
+      },
+      "herState": {
+        "en": "High energy, feeling great, social and open to new things. Skin often looks its best.",
+        "ru": "Много энергии, хорошее самочувствие, хочется общения и нового. Кожа часто выглядит лучше всего."
+      },
+      "selfCare": [
+        { "en": "Great time for harder workouts", "ru": "Отличное время для интенсивных тренировок" },
+        { "en": "Start new projects and make plans", "ru": "Начинай новые проекты и строй планы" }
+      ],
+      "quest": {
+        "title": { "en": "Adventure window", "ru": "Окно приключений" },
+        "actions": [
+          { "en": "Her energy is high! Plan a fun date 🎉", "ru": "У неё много энергии! Спланируй классное свидание 🎉" },
+          { "en": "Organize an activity: bowling, skating, a hike, a class", "ru": "Организуй активность: боулинг, каток, поход, мастер-класс" },
+          { "en": "Take her somewhere new she's never been", "ru": "Своди её туда, где она ещё не была" },
+          { "en": "Meet up with friends together", "ru": "Встретьтесь с друзьями вместе" }
+        ],
+        "avoid": [
+          { "en": "Don't waste this window on the couch every night", "ru": "Не проводи это окно каждый вечер на диване" }
+        ]
+      },
+      "shareLine": { "en": "High-energy window: time for a fun date somewhere new!", "ru": "Окно энергии: время для свидания в новом месте!" }
+    },
+    "ovulation": {
+      "emoji": "✨",
+      "name": { "en": "Ovulation", "ru": "Овуляция" },
+      "short": { "en": "Ovulation", "ru": "Овуляция" },
+      "days": { "en": "Days 13–16", "ru": "Дни 13–16" },
+      "hormones": {
+        "en": "Estrogen peaks and triggers an LH surge, which releases the egg. Testosterone also rises briefly, so libido and confidence peak.",
+        "ru": "Эстроген на пике и запускает выброс ЛГ — яйцеклетка выходит. Тестостерон тоже ненадолго растёт: пик либидо и уверенности."
+      },
+      "herState": {
+        "en": "Peak libido, confident, attractive and flirty. Some feel a twinge on one side (mittelschmerz).",
+        "ru": "Пик либидо, уверенность, чувствует себя привлекательной. Иногда — лёгкая боль с одной стороны (овуляторная)."
+      },
+      "selfCare": [
+        { "en": "Highest chance of pregnancy: plan accordingly", "ru": "Самый высокий шанс беременности — учитывай это" },
+        { "en": "Great time for important conversations and presentations", "ru": "Хорошее время для важных разговоров и выступлений" }
+      ],
+      "quest": {
+        "title": { "en": "Romance window", "ru": "Окно романтики" },
+        "actions": [
+          { "en": "High intimacy window: prioritize romance 💋", "ru": "Окно близости: романтика в приоритете 💋" },
+          { "en": "Plan a candle-lit dinner or a cozy night in 🕯️", "ru": "Ужин при свечах или уютный вечер дома 🕯️" },
+          { "en": "Compliment her and flirt; she'll love it", "ru": "Делай комплименты и флиртуй — она оценит" },
+          { "en": "Make time for quality bedroom time ❤️‍🔥", "ru": "Найдите время друг для друга ❤️‍🔥" }
+        ],
+        "avoid": [
+          { "en": "Fertile days: use protection unless you're trying for a baby", "ru": "Фертильные дни — предохраняйтесь, если не планируете ребёнка" }
+        ]
+      },
+      "shareLine": { "en": "Romance window: candles, compliments and quality time.", "ru": "Окно романтики: свечи, комплименты и время вдвоём." }
+    },
+    "luteal": {
+      "emoji": "🌙",
+      "name": { "en": "Luteal phase / PMS", "ru": "Лютеиновая фаза / ПМС" },
+      "short": { "en": "Luteal", "ru": "Лютеиновая" },
+      "days": { "en": "Last 7–10 days before the period", "ru": "Последние 7–10 дней до месячных" },
+      "hormones": {
+        "en": "Progesterone rises, then progesterone and estrogen both drop sharply before the period. The drop affects serotonin, which brings mood dips, water retention and cravings.",
+        "ru": "Прогестерон растёт, а затем прогестерон и эстроген резко падают перед месячными. Это влияет на серотонин: перепады настроения, отёки и тяга к сладкому."
+      },
+      "herState": {
+        "en": "Mood dips, irritability, water retention and facial puffiness, bloating, sore breasts, cravings. She may feel self-conscious about how she looks.",
+        "ru": "Перепады настроения, раздражительность, отёки (в том числе лица), вздутие, чувствительная грудь, тяга к сладкому. Может переживать из-за внешности."
+      },
+      "selfCare": [
+        { "en": "Less salt and caffeine helps with bloating", "ru": "Меньше соли и кофеина — меньше отёков" },
+        { "en": "Magnesium-rich foods: dark chocolate, nuts, bananas", "ru": "Продукты с магнием: тёмный шоколад, орехи, бананы" },
+        { "en": "Prioritize sleep; you need more of it now", "ru": "Высыпайся — сейчас сна нужно больше" }
+      ],
+      "quest": {
+        "title": { "en": "Crucial care window", "ru": "Критическое окно заботы" },
+        "actions": [
+          { "en": "Buy flowers and her favorite sweets 💐🍫", "ru": "Купи цветы и её любимые сладости 💐🍫" },
+          { "en": "Give lots of hugs 🤗", "ru": "Обнимай как можно чаще 🤗" },
+          { "en": "Reassure her she looks beautiful, especially when she feels puffy", "ru": "Говори, что она красивая, особенно когда ей кажется, что она отекла" },
+          { "en": "Be extra attentive and patient so she doesn't spiral", "ru": "Будь внимательным и терпеливым, чтобы она не накручивала себя" },
+          { "en": "Don't take mood swings personally: it's hormones, not you", "ru": "Не принимай перепады настроения на свой счёт — это гормоны" }
+        ],
+        "avoid": [
+          { "en": "Don't start serious arguments or big decisions now", "ru": "Не начинай серьёзных споров и важных решений" },
+          { "en": "Never comment on weight or bloating", "ru": "Никаких комментариев про вес или отёки" }
+        ]
+      },
+      "shareLine": { "en": "PMS zone: flowers, sweets, extra hugs and \"you look beautiful\".", "ru": "Зона ПМС: цветы, сладости, объятия и «ты прекрасна»." }
+    }
+  },
+
+  "categories": {
+    "physical": { "en": "Physical", "ru": "Тело" },
+    "energy": { "en": "Cravings & Energy", "ru": "Аппетит и энергия" },
+    "mood": { "en": "Mood & Libido", "ru": "Настроение и либидо" }
+  },
+
+  "symptoms": {
+    "cramps": {
+      "category": "physical", "emoji": "⚡",
+      "label": { "en": "Cramps", "ru": "Спазмы" },
+      "partnerTips": [
+        { "en": "Heating pad on her lower belly or back", "ru": "Грелка на низ живота или поясницу" },
+        { "en": "Gentle lower-back massage in slow circles", "ru": "Мягкий массаж поясницы круговыми движениями" },
+        { "en": "Painkiller she usually takes + a glass of water", "ru": "Обезболивающее, которое она обычно принимает, + стакан воды" }
+      ],
+      "doctorHint": { "en": "Pain that stops normal life or doesn't respond to painkillers is worth checking with a gynecologist.", "ru": "Если боль мешает жить или не снимается обезболивающими — стоит сходить к гинекологу." }
+    },
+    "soreBreasts": {
+      "category": "physical", "emoji": "🎈",
+      "label": { "en": "Sore breasts", "ru": "Грудь болит" },
+      "partnerTips": [
+        { "en": "Hug gently: no tight squeezes today", "ru": "Обнимай аккуратно — без крепких сжатий" },
+        { "en": "Suggest a soft bra / comfy clothes evening", "ru": "Предложи вечер в мягкой домашней одежде" }
+      ]
+    },
+    "headache": {
+      "category": "physical", "emoji": "🤕",
+      "label": { "en": "Headache", "ru": "Головная боль" },
+      "partnerTips": [
+        { "en": "Bring her usual painkiller + a big glass of water", "ru": "Принеси её обычное обезболивающее + большой стакан воды" },
+        { "en": "Dim the lights and keep things quiet", "ru": "Приглуши свет и не шуми" },
+        { "en": "Offer a gentle neck and temple massage", "ru": "Предложи мягкий массаж шеи и висков" }
+      ],
+      "doctorHint": { "en": "A sudden severe headache, or one with vision changes, needs a doctor.", "ru": "Внезапная сильная головная боль или боль с нарушением зрения — повод обратиться к врачу." }
+    },
+    "bloating": {
+      "category": "physical", "emoji": "🎐",
+      "label": { "en": "Bloating / swelling", "ru": "Вздутие / отёки" },
+      "partnerTips": [
+        { "en": "Avoid salty food and fizzy drinks: cook something light", "ru": "Без солёного и газировки — приготовь что-то лёгкое" },
+        { "en": "Peppermint or ginger tea helps", "ru": "Мятный или имбирный чай помогает" },
+        { "en": "Tell her she looks beautiful: she feels puffy", "ru": "Скажи, что она красивая — ей кажется, что она отекла" }
+      ]
+    },
+    "fatigue": {
+      "category": "physical", "emoji": "😴",
+      "label": { "en": "Fatigue", "ru": "Усталость" },
+      "partnerTips": [
+        { "en": "Let her rest: take over dinner and chores", "ru": "Дай ей отдохнуть — ужин и дела на тебе" },
+        { "en": "Plan a cozy movie night instead of going out", "ru": "Уютный вечер с фильмом вместо выхода" }
+      ]
+    },
+    "acne": {
+      "category": "physical", "emoji": "🔴",
+      "label": { "en": "Acne", "ru": "Высыпания" },
+      "partnerTips": [
+        { "en": "Don't mention it. Tell her she's gorgeous", "ru": "Не упоминай. Скажи, что она прекрасна" }
+      ]
+    },
+    "cravingSweets": {
+      "category": "energy", "emoji": "🍫",
+      "label": { "en": "Craving sweets", "ru": "Хочется сладкого" },
+      "partnerTips": [
+        { "en": "Show up with her favorite dessert, no questions asked", "ru": "Принеси её любимый десерт без лишних вопросов" },
+        { "en": "Dark chocolate is a win: magnesium + mood boost", "ru": "Тёмный шоколад — магний и настроение" }
+      ]
+    },
+    "highEnergy": {
+      "category": "energy", "emoji": "⚡️",
+      "label": { "en": "High energy", "ru": "Много энергии" },
+      "partnerTips": [
+        { "en": "Suggest something active together: walk, dance, sport", "ru": "Предложи что-то активное вместе: прогулку, танцы, спорт" }
+      ]
+    },
+    "lowEnergy": {
+      "category": "energy", "emoji": "🪫",
+      "label": { "en": "Low energy", "ru": "Мало энергии" },
+      "partnerTips": [
+        { "en": "Keep plans low-key; order her favorite food", "ru": "Без больших планов — закажи её любимую еду" }
+      ]
+    },
+    "highLibido": {
+      "category": "mood", "emoji": "🔥",
+      "label": { "en": "High libido", "ru": "Высокое либидо" },
+      "partnerTips": [
+        { "en": "Make time for each other tonight 😉", "ru": "Найди время для вас двоих сегодня вечером 😉" }
+      ]
+    },
+    "moodSwings": {
+      "category": "mood", "emoji": "🎢",
+      "label": { "en": "Mood swings", "ru": "Перепады настроения" },
+      "partnerTips": [
+        { "en": "Stay calm and patient; don't argue back", "ru": "Сохраняй спокойствие и терпение, не спорь" },
+        { "en": "Ask \"what would help right now?\"", "ru": "Спроси: «Чем я могу помочь прямо сейчас?»" }
+      ]
+    },
+    "sensitive": {
+      "category": "mood", "emoji": "🥺",
+      "label": { "en": "Sensitive / sad", "ru": "Чувствительная / грустно" },
+      "partnerTips": [
+        { "en": "Listen without fixing. Just hold her", "ru": "Выслушай, не пытаясь «решить». Просто обними" },
+        { "en": "Remind her how much you love her", "ru": "Напомни, как сильно ты её любишь" }
+      ]
+    },
+    "irritable": {
+      "category": "mood", "emoji": "😤",
+      "label": { "en": "Irritable", "ru": "Раздражительность" },
+      "partnerTips": [
+        { "en": "Give her space if she wants it, and snacks", "ru": "Дай ей пространство, если она хочет, и вкусняшек" },
+        { "en": "Don't take sharp words personally", "ru": "Не принимай резкие слова на свой счёт" }
+      ]
+    }
+  },
+
+  "wants": [
+    { "id": "flowers", "emoji": "💐", "text": { "en": "I want flowers", "ru": "Хочу цветы" } },
+    { "id": "choco", "emoji": "🍫", "text": { "en": "I want chocolate", "ru": "Хочу шоколадку" } },
+    { "id": "sweets", "emoji": "🧁", "text": { "en": "Bring me something sweet", "ru": "Принеси что-нибудь сладкое" } },
+    { "id": "hugs", "emoji": "🤗", "text": { "en": "I need hugs", "ru": "Мне нужны обнимашки" } },
+    { "id": "heat", "emoji": "🔥", "text": { "en": "Heating pad please", "ru": "Грелку, пожалуйста" } },
+    { "id": "tea", "emoji": "☕", "text": { "en": "Make me tea", "ru": "Сделай мне чай" } },
+    { "id": "massage", "emoji": "💆‍♀️", "text": { "en": "I want a massage", "ru": "Хочу массаж" } },
+    { "id": "pizza", "emoji": "🍕", "text": { "en": "Feed me: pizza or takeout", "ru": "Покорми меня: пицца или доставка" } },
+    { "id": "icecream", "emoji": "🍦", "text": { "en": "Ice cream emergency", "ru": "Срочно нужно мороженое" } },
+    { "id": "movie", "emoji": "🎬", "text": { "en": "Cozy movie night", "ru": "Уютный вечер с фильмом" } },
+    { "id": "date", "emoji": "🥂", "text": { "en": "Take me on a date", "ru": "Своди меня на свидание" } },
+    { "id": "beautiful", "emoji": "🪞", "text": { "en": "Tell me I'm beautiful", "ru": "Скажи, что я красивая" } },
+    { "id": "pills", "emoji": "💊", "text": { "en": "Painkiller + water please", "ru": "Таблетку и воды, пожалуйста" } },
+    { "id": "space", "emoji": "🫧", "text": { "en": "I need some space today", "ru": "Мне нужно немного побыть одной" } },
+    { "id": "call", "emoji": "📞", "text": { "en": "Call me", "ru": "Позвони мне" } },
+    { "id": "romance", "emoji": "💋", "text": { "en": "Come home early 😉", "ru": "Приходи сегодня пораньше 😉" } }
+  ],
+
+  "alerts": {
+    "pms3": {
+      "title": { "en": "🚨 ALERT! BUY FLOWERS 💐", "ru": "🚨 ТРЕВОГА! КУПИ ЦВЕТЫ 💐" },
+      "body": {
+        "en": "PMS zone is on. Her period is due in ~3 days.\n\nToday's quest:\n• Flowers + her favorite sweets\n• Extra hugs\n• Tell her she looks beautiful\n• Patience: mood dips are hormones, not you",
+        "ru": "Начинается зона ПМС, месячные примерно через 3 дня.\n\nКвест на сегодня:\n• Цветы + любимые сладости\n• Больше объятий\n• Скажи, что она красивая\n• Терпение: перепады настроения — это гормоны, не ты"
+      }
+    },
+    "period1": {
+      "title": { "en": "🚨 CODE RED: COMFORT MODE 🔥", "ru": "🚨 КОД КРАСНЫЙ: РЕЖИМ ЗАБОТЫ 🔥" },
+      "titlePredicted": { "en": "🚨 HEADS UP: PERIOD EXPECTED TODAY 🔥", "ru": "🚨 ВНИМАНИЕ: МЕСЯЧНЫЕ ОЖИДАЮТСЯ СЕГОДНЯ 🔥" },
+      "body": {
+        "en": "Day 1 of her period.\n\nToday's quest:\n• Heating pad for her tummy\n• Hot tea or warm water\n• Chocolate & sweets\n• Be extra gentle and take chores off her plate",
+        "ru": "Первый день месячных.\n\nКвест на сегодня:\n• Грелка на животик\n• Горячий чай или тёплая вода\n• Шоколад и сладкое\n• Будь нежным и возьми дела на себя"
+      }
+    },
+    "follicular": {
+      "title": { "en": "🎉 ALERT! PLAN A DATE", "ru": "🎉 ТРЕВОГА! ПЛАНИРУЙ СВИДАНИЕ" },
+      "body": {
+        "en": "Her period is over and her energy is rising.\n\nThis week's quest:\n• Plan a fun date or an activity\n• Take her somewhere new\n• Say yes to adventures",
+        "ru": "Месячные закончились, энергия растёт.\n\nКвест недели:\n• Спланируй свидание или активность\n• Своди её в новое место\n• Соглашайся на приключения"
+      }
+    },
+    "ovulation": {
+      "title": { "en": "💋 ALERT! ROMANCE WINDOW", "ru": "💋 ТРЕВОГА! ОКНО РОМАНТИКИ" },
+      "body": {
+        "en": "Ovulation window starts: her libido and confidence are at their peak.\n\nQuest:\n• Candle-lit dinner or a cozy night in\n• Compliments & flirting\n• Quality time together\n\n(Fertile days: protect accordingly.)",
+        "ru": "Начинается окно овуляции: пик либидо и уверенности.\n\nКвест:\n• Ужин при свечах или уютный вечер\n• Комплименты и флирт\n• Время вдвоём\n\n(Фертильные дни — предохраняйтесь по ситуации.)"
+      }
+    },
+    "herWarning3": {
+      "title": { "en": "🌸 Heads up: period in ~3 days", "ru": "🌸 Напоминание: месячные примерно через 3 дня" },
+      "body": {
+        "en": "Pack pads/tampons, plan some rest and be kind to yourself. When it starts, tap \"Log period start\" in the app and sync so his alerts stay accurate.",
+        "ru": "Положи средства гигиены в сумку, запланируй отдых и будь к себе бережна. Когда начнутся — нажми «Начались месячные» в приложении и синхронизируй, чтобы его напоминания были точными."
+      }
+    },
+    "lateNudge": {
+      "title": { "en": "🌸 Did your period start?", "ru": "🌸 Месячные начались?" },
+      "body": {
+        "en": "It was expected 2 days ago. If it started, log it in the app and tap \"Sync with partner\" so his alerts stay accurate. If not, no worries: small delays are normal.",
+        "ru": "Их ждали 2 дня назад. Если начались — отметь в приложении и нажми «Синхронизировать с партнёром», чтобы его напоминания были точными. Если нет — небольшие задержки бывают."
+      }
+    },
+    "want": {
+      "title": { "en": "🚨 ALERT FROM {name}!", "ru": "🚨 СРОЧНО ОТ {name}!" }
+    }
+  },
+
+  "healthFlags": {
+    "shortCycles": { "en": "Your average cycle is shorter than 21 days. Worth mentioning to a gynecologist.", "ru": "Средний цикл короче 21 дня. Стоит обсудить с гинекологом." },
+    "longCycles": { "en": "Your average cycle is longer than 35 days. Worth mentioning to a gynecologist.", "ru": "Средний цикл длиннее 35 дней. Стоит обсудить с гинекологом." },
+    "veryIrregular": { "en": "Cycle lengths vary by more than a week. Stress, travel or health changes can cause this; a doctor can check.", "ru": "Длина циклов отличается больше чем на неделю. Причиной бывают стресс, перелёты или здоровье — врач может проверить." },
+    "longPeriod": { "en": "A period longer than 7 days was logged. If it happens often, check with a doctor.", "ru": "Отмечены месячные дольше 7 дней. Если это повторяется — проконсультируйся с врачом." }
+  },
+
+  "disclaimer": {
+    "en": "Predictions are estimates based on your history and logged symptoms. They are not medical advice and not a method of contraception.",
+    "ru": "Прогнозы — это оценки на основе твоей истории и симптомов. Это не медицинская консультация и не метод контрацепции."
+  }
+}
