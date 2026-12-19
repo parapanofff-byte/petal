@@ -81,31 +81,41 @@ export default function Onboarding() {
 
       {step === 0 && (
         <div className="flex flex-1 flex-col animate-pop">
-          <div className="mt-10 text-center">
+          <div className="mt-8 text-center">
             <div className="text-7xl">🌸</div>
             <h1 className="h-display mt-4 text-3xl">{t('obWelcome')}</h1>
             <p className="mt-2 text-muted">{t('obWelcomeSub')}</p>
           </div>
-          <div className="card mt-8 space-y-5">
-            <div>
-              <div className="label mb-2">{t('obChooseLang')}</div>
-              <Segmented value={lang} onChange={(v) => store.setSettings({ lang: v })}
-                options={[{ value: 'en', label: 'English' }, { value: 'ru', label: 'Русский' }]} />
-            </div>
-            <div>
-              <div className="label mb-2">{t('obNameQ')}</div>
-              <input className="input" value={state.settings.name} maxLength={30}
-                onChange={(e) => store.setSettings({ name: e.target.value })} />
-            </div>
+          <div className="card mt-6">
+            <div className="label mb-2">{t('obChooseLang')}</div>
+            <Segmented value={lang} onChange={(v) => store.setSettings({ lang: v })}
+              options={[{ value: 'en', label: 'English' }, { value: 'ru', label: 'Русский' }]} />
           </div>
-          <div className="mt-auto pt-6"><button type="button" className="btn-primary w-full" onClick={() => go(1)}>{t('next')}</button></div>
+          <h2 className="h-display mb-3 mt-6 px-1 text-xl">{t('roleQ')}</h2>
+          <div className="space-y-3">
+            <button type="button" className="card flex w-full items-center gap-3 text-left transition active:scale-[.98]"
+              onClick={() => { store.setRole('her'); go(1); }}>
+              <span className="text-3xl">🌙</span>
+              <span><span className="block font-extrabold">{t('roleHer')}</span><span className="block text-sm text-muted">{t('roleHerSub')}</span></span>
+            </button>
+            <button type="button" className="card flex w-full items-center gap-3 text-left transition active:scale-[.98]"
+              onClick={() => { haptic.success(); store.setRole('partner'); store.completeOnboarding(); }}>
+              <span className="text-3xl">💙</span>
+              <span><span className="block font-extrabold">{t('rolePartner')}</span><span className="block text-sm text-muted">{t('rolePartnerSub')}</span></span>
+            </button>
+          </div>
         </div>
       )}
 
       {step === 1 && (
         <div className="flex flex-1 flex-col animate-pop">
-          <h1 className="h-display mt-8 text-2xl">{t('obModeQ')}</h1>
-          <div className="mt-6 space-y-3">
+          <div className="card mt-6">
+            <div className="label mb-2">{t('obNameQ')}</div>
+            <input className="input" value={state.settings.name} maxLength={30}
+              onChange={(e) => store.setSettings({ name: e.target.value })} />
+          </div>
+          <h1 className="h-display mt-6 text-2xl">{t('obModeQ')}</h1>
+          <div className="mt-4 space-y-3">
             <button type="button" className="card w-full border-2 border-rose text-left">
               <div className="flex items-center gap-3">
                 <span className="text-3xl">🌙</span>

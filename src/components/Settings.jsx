@@ -4,6 +4,7 @@ import { upcomingPeriodStarts } from '../lib/cycleEngine.js';
 import { L, fmtDate } from '../lib/i18n.js';
 import { alertDialog, cloudAvailable, confirmDialog, haptic, inTelegram, openExternal } from '../lib/telegram.js';
 import { copyText, downloadText, exportJSON, importJSON, loadCloud } from '../lib/storage.js';
+import { apiBase } from '../lib/api.js';
 import { buildIcs, icsHash } from '../lib/ics.js';
 import KB from '../data/cycleKnowledgeBase.json';
 import { Section, Segmented, Sheet, Stepper, Toggle } from './ui.jsx';
@@ -22,7 +23,7 @@ function Row({ label, hint, children }) {
 
 export default function Settings() {
   const store = useStore();
-  const { state, analysis, today, t, lang } = store;
+  const { state, analysis, today, t, lang, remote } = store;
   const s = state.settings;
   const [pasteOpen, setPasteOpen] = useState(false);
   const [pasteText, setPasteText] = useState('');
@@ -57,7 +58,7 @@ export default function Settings() {
 
       <Section>
         <div className="label mb-2">{t('language')}</div>
-        <Segmented value={lang} onChange={(v) => store.setSettings({ lang: v })}
+        <Segmented value={lang} onChange={(v) => { store.setSettings({ lang: v }); store.pushPrefs(v); }}
           options={[{ value: 'en', label: 'English' }, { value: 'ru', label: 'Русский' }]} />
         <div className="label mb-2 mt-4">{t('yourName')}</div>
         <input className="input" value={s.name} maxLength={30} onChange={(e) => store.setSettings({ name: e.target.value })} />
@@ -81,6 +82,13 @@ export default function Settings() {
           <span className="font-bold text-muted">@</span>
           <input className="input" value={s.botUsername} placeholder="my_petal_bot"
             onChange={(e) => store.setSettings({ botUsername: e.target.value.replace(/^@/, '').trim() })} />
+        </div>
+        <div className="label mb-2 mt-4">{t('botServer')}</div>
+        <input className="input text-sm" value={s.apiUrl} placeholder={import.meta.env.VITE_API_URL || 'https://petal-bot.you.workers.dev'}
+          onChange={(e) => store.setSettings({ apiUrl: e.target.value.trim() })} onBlur={() => store.refreshRemote()} />
+        <div className="mt-1 text-xs text-muted">{t('botServerHint')}</div>
+        <div className={`mt-2 text-xs font-bold ${remote.status === 'ok' ? 'text-emerald-600 dark:text-emerald-400' : 'text-muted'}`}>
+          {remote.status === 'ok' ? `✓ ${t('serverOk')}` : `○ ${t('serverOff')}${apiBase(s) ? '' : ` (${t('errNoApi')})`}`}
         </div>
         <div className="mt-3 divide-y divide-line">
           <Row label={t('shareSymptoms')} hint={t('shareSymptomsHint')}>

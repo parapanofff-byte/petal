@@ -41,9 +41,12 @@ const found = [];
 for (let d='2026-11-20'; d<'2027-01-20'; d=E.addDays(d,1)) { const al=E.alertsForDate(d,cyc,{syncedNextStart:'2026-12-18'}); if(al.length) found.push(d+' '+al.map(x=>x.type).join(',')); }
 console.log(found.join('\n'));
 
-// codec
-const p = C.encodeSync({code:C.makePairCode(), lastStart:'2026-11-20', nextStart:'2026-12-18', avgCycle:28, avgPeriod:5, luteal:14, shareSymptoms:true, lang:'ru', tzOffset:180, alertHour:10, symptomDate:'2026-12-19', symptoms:['cramps','headache','irritable']});
-console.log(p, p.length);
-console.log(C.decodeSync(p));
-const cw = C.customWantPayload('Хочу пиццу 🍕'); console.log(cw, cw.length, C.decodeCustomWant(cw));
+// pairing code + invite link
+const code = C.makePairCode();
+assert.match(code, /^[a-z0-9]{8}$/);
+assert.equal(C.botLink('@my_bot', C.invitePayload(code)), `https://t.me/my_bot?start=p_${code}`);
+
+// partner view
+const ps = E.partnerStatus({ lastStart:'2026-11-20', nextStart:'2026-12-18', avgCycle:28, avgPeriod:5, luteal:14 }, '2026-12-21');
+assert.equal(ps.kind, 'late'); assert.equal(ps.phase, 'luteal');
 console.log('ALL OK');

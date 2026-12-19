@@ -4,6 +4,7 @@ import { L, fmtLong } from '../lib/i18n.js';
 import { confirmDialog, haptic } from '../lib/telegram.js';
 import KB from '../data/cycleKnowledgeBase.json';
 import { Pill, Sheet } from './ui.jsx';
+import SymptomInsights from './SymptomInsights.jsx';
 
 const CATEGORY_ORDER = ['physical', 'energy', 'mood'];
 
@@ -100,20 +101,22 @@ export default function SymptomModal({ date, onClose }) {
         </div>
       )}
 
+      {log.symptoms.length > 0 && (
+        <div className="mb-4 rounded-3xl bg-gradient-to-br from-blush/70 to-lav/70 p-4">
+          <div className="h-display mb-3 text-lg">{L(KB.insightsTitle, lang)}</div>
+          <SymptomInsights symptoms={log.symptoms} phase={info?.phase || 'follicular'} lang={lang} date={date} />
+        </div>
+      )}
+
       {tips.length > 0 && (
-        <div className="mb-2 rounded-3xl bg-lav/60 p-4">
-          <div className="label mb-2">💌 {t('tipsForHim')}</div>
-          <ul className="space-y-1.5 text-sm">
+        <details className="mb-2 rounded-3xl bg-bg p-4">
+          <summary className="label cursor-pointer">💌 {t('tipsForHim')}</summary>
+          <ul className="mt-2 space-y-1.5 text-sm">
             {tips.flatMap(({ id, s }) => s.partnerTips.map((tip, i) => (
               <li key={`${id}${i}`}>{s.emoji} {L(tip, lang)}</li>
             )))}
           </ul>
-          {tips.some(({ s }) => s.doctorHint) && (
-            <div className="mt-3 space-y-1 text-[11px] text-muted">
-              {tips.filter(({ s }) => s.doctorHint).map(({ id, s }) => <p key={id}>ℹ️ {L(s.doctorHint, lang)}</p>)}
-            </div>
-          )}
-        </div>
+        </details>
       )}
     </Sheet>
   );

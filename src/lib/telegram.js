@@ -128,3 +128,15 @@ export const cloud = {
   remove: (keys) => cs('removeItems', keys),
   keys: () => cs('getKeys'),
 };
+
+// ── Permission for the bot to message her (needed for her own reminders) ──
+export function requestWriteAccess() {
+  return new Promise((resolve) => {
+    const u = tg?.initDataUnsafe?.user;
+    if (!inTelegram || u?.allows_write_to_pm || !supports('6.9') || !tg.requestWriteAccess) { resolve(true); return; }
+    try { tg.requestWriteAccess((ok) => resolve(!!ok)); } catch { resolve(false); }
+  });
+}
+
+/** start_param of the launch link (t.me/<bot>/<app>?startapp=…), if any. */
+export const startParam = () => tg?.initDataUnsafe?.start_param || '';

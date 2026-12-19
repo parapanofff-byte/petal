@@ -7,6 +7,7 @@ import SymptomModal from './components/SymptomModal.jsx';
 import PartnerGuide from './components/PartnerGuide.jsx';
 import Onboarding from './components/Onboarding.jsx';
 import Settings from './components/Settings.jsx';
+import PartnerHome from './components/PartnerHome.jsx';
 
 const TABS = [
   { id: 'today', icon: '🌸', key: 'navToday' },
@@ -33,6 +34,16 @@ function BottomNav({ tab, setTab }) {
   );
 }
 
+function Toast() {
+  const { toast } = useStore();
+  if (!toast) return null;
+  return (
+    <div key={toast.id} className="pointer-events-none fixed inset-x-0 top-4 z-[60] flex justify-center px-4 animate-pop">
+      <div className={`rounded-full px-5 py-3 text-sm font-extrabold shadow-soft ${toast.tone === 'warn' ? 'bg-peach text-ink' : 'bg-ink text-bg'}`}>{toast.text}</div>
+    </div>
+  );
+}
+
 export default function App() {
   const { state, lang } = useStore();
   const [tab, setTab] = useState('today');
@@ -46,7 +57,8 @@ export default function App() {
 
   const closeDay = useCallback(() => setOpenDay(null), []);
 
-  if (!state.onboarded) return <Onboarding />;
+  if (!state.onboarded || !state.settings.role) return <Onboarding />;
+  if (state.settings.role === 'partner') return <><PartnerHome /><Toast /></>;
 
   return (
     <div className="mx-auto min-h-full max-w-md px-4 pb-24">
@@ -56,6 +68,7 @@ export default function App() {
       {tab === 'settings' && <Settings />}
       <BottomNav tab={tab} setTab={setTab} />
       <SymptomModal date={openDay} onClose={closeDay} />
+      <Toast />
     </div>
   );
 }

@@ -509,3 +509,35 @@ export function symptomsToMask(symptoms = []) {
 export function maskToSymptoms(mask = 0) {
   return SYMPTOM_IDS.filter((_, i) => mask & (1 << i));
 }
+
+// ───────────────────────────── partner view ─────────────────────────────
+
+/**
+ * Status of her cycle as seen by the partner (bot + his screen), built from the
+ * synced forecast only. A period that was due ≤10 days ago without a new log
+ * counts as "late" (still luteal); after that the projection takes over.
+ * @returns {null | {kind:'period'|'late'|'countdown'|'ovulation', days:number,
+ *   cycleDay:number, phase:string, fertility:string, nextStart:string, isPms:boolean}}
+ */
+export function partnerStatus(cycle, today) {
+  if (!cycle?.lastStart || !cycle?.nextStart) return null;
+  const cycles = forecastFromSync(cycle, today, 3);
+  const info = dayInfo(today, cycles);
+  if (!info) return null;
+  const lateBy = diffDays(today, cycle.nextStart);
+  if (lateBy > 0 && lateBy <= 10) {
+    return { kind: 'late', days: lateBy, cycleDay: diffDays(today, cycle.lastStart) + 1, phase: 'luteal', fertility: 'low', nextStart: cycle.nextStart, isPms: true };
+  }
+  if (info.isPeriod) {
+    return { kind: 'period', days: info.cycleDay, cycleDay: info.cycleDay, phase: 'menstrual', fertility: 'low', nextStart: info.cycle.next, isPms: false };
+  }
+  return {
+    kind: info.phase === 'ovulation' ? 'ovulation' : 'countdown',
+    days: diffDays(info.cycle.next, today),
+    cycleDay: info.cycleDay,
+    phase: info.phase,
+    fertility: info.fertility,
+    nextStart: info.cycle.next,
+    isPms: info.isPms,
+  };
+}

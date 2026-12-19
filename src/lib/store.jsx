@@ -5,8 +5,10 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { analyze, addDays, localISO, normalizePeriods, computeStats } from './cycleEngine.js';
 import { defaultState, loadLocal, saveLocal, saveCloud, clearLocal, clearCloud } from './storage.js';
 import { makeT } from './i18n.js';
-import { tgUser } from './telegram.js';
+import { tgUser, requestWriteAccess, inTelegram } from './telegram.js';
 import { makePairCode } from './syncCodec.js';
+import { apiCall, apiAvailable } from './api.js';
+import { buildSyncBody } from './sync.js';
 
 const StoreCtx = createContext(null);
 
@@ -21,7 +23,17 @@ function initialState() {
 export function StoreProvider({ children }) {
   const [state, setState] = useState(initialState);
   const [today, setToday] = useState(localISO());
+  const [remote, setRemote] = useState({ status: 'idle', data: null });
+  const [toast, setToast] = useState(null);
   const cloudTimer = useRef(null);
+  const syncTimer = useRef(null);
+  const toastTimer = useRef(null);
+
+  const showToast = useCallback((text, tone = 'ok') => {
+    clearTimeout(toastTimer.current);
+    setToast({ text, tone, id: Date.now() });
+    toastTimer.current = setTimeout(() => setToast(null), 2600);
+  }, []);
 
   // persist locally right away, mirror to Telegram cloud a moment later
   useEffect(() => {
@@ -38,6 +50,9 @@ export function StoreProvider({ children }) {
     document.addEventListener('visibilitychange', tick);
     return () => { clearInterval(id); document.removeEventListener('visibilitychange', tick); };
   }, []);
+
+  const stateRef = useRef(state);
+  stateRef.current = state;
 
   const update = useCallback((fn) => {
     setState((s) => ({ ...fn(s), updatedAt: Date.now() }));
@@ -118,20 +133,93 @@ export function StoreProvider({ children }) {
       partner: { lastSyncPayload: null, lastSyncAt: null, invitedAt: null },
     })),
 
+    setRole: (role) => update((s) => ({ ...s, settings: { ...s.settings, role } })),
+
+    refreshRemote: async () => {
+      if (!apiAvailable(stateRef.current.settings)) { setRemote({ status: 'off', data: null }); return null; }
+      setRemote((r) => ({ ...r, status: 'loading' }));
+      const res = await apiCall(stateRef.current.settings, 'me');
+      if (res.ok) {
+        setRemote({ status: 'ok', data: res });
+        if (res.role === 'partner') update((s) => ({ ...s, remoteCache: { ...res, at: Date.now() } }));
+      } else {
+        setRemote({ status: 'error', data: null, error: res.error });
+      }
+      return res;
+    },
+
+    sendWish: async (wish) => {
+      const body = wish.custom ? { text: wish.text } : { id: wish.id };
+      return apiCall(stateRef.current.settings, 'wish', body);
+    },
+    sendStatus: () => apiCall(stateRef.current.settings, 'status'),
+    joinWithCode: async (code) => {
+      const res = await apiCall(stateRef.current.settings, 'join', { code });
+      if (res.ok) setRemote({ status: 'ok', data: res });
+      return res;
+    },
+    unlinkRemote: async () => {
+      const res = await apiCall(stateRef.current.settings, 'unlink');
+      if (res.ok) {
+        setRemote({ status: 'ok', data: { role: null } });
+        update((s) => ({ ...s, remoteCache: null, partner: { ...s.partner, lastSyncPayload: null } }));
+      }
+      return res;
+    },
+    pushPrefs: (lang) => apiCall(stateRef.current.settings, 'prefs', { lang }),
+    showToast,
+
     resetAll: async () => {
       clearLocal();
       await clearCloud();
       const fresh = defaultState({ lang: state.settings.lang, name: state.settings.name });
       setState(fresh);
     },
-  }), [update, avgPeriodNow, state.settings.lang, state.settings.name]);
+  }), [update, avgPeriodNow, showToast, state.settings.lang, state.settings.name]);
 
   const analysis = useMemo(() => analyze(state, today), [state, today]);
   const t = useMemo(() => makeT(state.settings.lang), [state.settings.lang]);
 
+  // ask the server who we are once at start (detects a partner opening the app)
+  useEffect(() => {
+    if (!inTelegram) return;
+    actions.refreshRemote().then((res) => {
+      if (res?.ok && res.role === 'partner' && stateRef.current.settings.role !== 'her') {
+        update((s) => ({ ...s, onboarded: true, settings: { ...s.settings, role: 'partner', lang: res.lang || s.settings.lang } }));
+      }
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // her app: sync the forecast automatically whenever it changes
+  const syncBody = useMemo(() => {
+    if (state.settings.role !== 'her' || !state.onboarded) return null;
+    return buildSyncBody(state, analysis, today);
+  }, [state, analysis, today]);
+  const syncKey = syncBody ? JSON.stringify(syncBody) : null;
+  const serverForgotHer = remote.status === 'ok' && remote.data?.role !== 'her';
+
+  useEffect(() => {
+    if (!syncKey || !apiAvailable(state.settings)) return undefined;
+    if (syncKey === state.partner.lastSyncPayload && !serverForgotHer) return undefined;
+    clearTimeout(syncTimer.current);
+    syncTimer.current = setTimeout(async () => {
+      if (!state.partner.lastSyncAt) await requestWriteAccess();
+      const res = await apiCall(state.settings, 'sync', JSON.parse(syncKey));
+      if (res.ok) {
+        setRemote({ status: 'ok', data: res });
+        update((s) => ({ ...s, partner: { ...s.partner, lastSyncPayload: syncKey, lastSyncAt: Date.now() } }));
+      } else {
+        setRemote((r) => ({ ...r, status: 'error', error: res.error }));
+      }
+    }, 1500);
+    return () => clearTimeout(syncTimer.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [syncKey, serverForgotHer]);
+
   const value = useMemo(() => ({
-    state, analysis, today, t, lang: state.settings.lang, ...actions,
-  }), [state, analysis, today, t, actions]);
+    state, analysis, today, t, lang: state.settings.lang, remote, toast, ...actions,
+  }), [state, analysis, today, t, actions, remote, toast]);
 
   return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>;
 }

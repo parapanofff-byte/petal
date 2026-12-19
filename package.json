@@ -8,8 +8,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node test/engine.test.mjs && node test/bot.test.mjs",
-    "bot": "node bot/bot.mjs"
+    "test": "node test/engine.test.mjs && node test/worker.test.mjs",
+    "build:worker": "esbuild worker/src/index.js --bundle --format=esm --platform=neutral --main-fields=module,main --target=es2022 --charset=utf8 --legal-comments=none --outfile=worker/dist/worker.js"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -17,6 +17,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
+    "esbuild": "^0.24.0",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",

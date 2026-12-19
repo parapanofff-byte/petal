@@ -5,6 +5,7 @@ import { haptic } from '../lib/telegram.js';
 import KB from '../data/cycleKnowledgeBase.json';
 import HeroCircle from './HeroCircle.jsx';
 import { Section, Stat } from './ui.jsx';
+import SymptomInsights from './SymptomInsights.jsx';
 
 export function dayStyle(info) {
   if (!info) return {};
@@ -92,6 +93,16 @@ export default function Dashboard({ onOpenDay, onNav }) {
             ))}
           </ul>
         </div>
+      )}
+
+      {(state.logs[today]?.symptoms?.length > 0) && (
+        <section className="card bg-gradient-to-br from-blush to-lav">
+          <div className="mb-3 flex items-center justify-between">
+            <div className="h-display text-lg">{L(KB.insightsTitle, lang)}</div>
+            <button type="button" className="text-sm font-bold text-rose" onClick={() => onOpenDay(today)}>✍️</button>
+          </div>
+          <SymptomInsights symptoms={state.logs[today].symptoms} phase={phaseKey || 'follicular'} lang={lang} date={today} compact />
+        </section>
       )}
 
       {phase && (

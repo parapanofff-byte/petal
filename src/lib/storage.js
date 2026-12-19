@@ -16,6 +16,8 @@ export function defaultState({ lang = 'en', name = '' } = {}) {
     settings: {
       lang,
       name,
+      role: null,                // 'her' | 'partner'
+      apiUrl: '',                // Cloudflare Worker URL (defaults to VITE_API_URL)
       mode: 'track',
       periodLength: 5,
       cycleLength: 28,
@@ -30,6 +32,7 @@ export function defaultState({ lang = 'en', name = '' } = {}) {
     baseline: { menstrual: [], follicular: [], ovulation: [], luteal: [] },
     customWants: [],             // [{ id, text }]
     partner: { lastSyncPayload: null, lastSyncAt: null, invitedAt: null },
+    remoteCache: null,           // last /api/me answer (his screen works offline)
     updatedAt: Date.now(),
   };
 }
@@ -54,6 +57,8 @@ export function sanitize(raw, fallback = defaultState()) {
     if (isValidISO(d) && v) out.logs[d] = { symptoms: Array.isArray(v.symptoms) ? v.symptoms : [], note: v.note || '' };
   }
   if (!out.settings.pairCode) out.settings.pairCode = fallback.settings.pairCode;
+  // states saved before partner mode existed belong to her
+  if (!out.settings.role && out.onboarded) out.settings.role = 'her';
   return out;
 }
 
