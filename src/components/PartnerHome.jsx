@@ -5,6 +5,7 @@ import { L, fmtDate, fmtLong, relativeTime } from '../lib/i18n.js';
 import { haptic, confirmDialog, tgUser, inTelegram, startParam } from '../lib/telegram.js';
 import KB from '../data/cycleKnowledgeBase.json';
 import { Section, Segmented } from './ui.jsx';
+import { apiBase } from '../lib/api.js';
 import { whyFor } from './SymptomInsights.jsx';
 
 /** His screen: her phase, today's quest, her wishes. No cycle data entry at all. */
@@ -45,7 +46,10 @@ export default function PartnerHome() {
     setJoining(true); setJoinErr('');
     const res = await store.joinWithCode(clean);
     setJoining(false);
-    if (res.ok) { haptic.success(); store.refreshRemote(); } else { haptic.warn(); setJoinErr(t('pmJoinFailed')); }
+    if (res.ok) { haptic.success(); store.refreshRemote(); return; }
+    haptic.warn();
+    const reason = { no_api: t('errNoApi'), not_in_telegram: t('errNotInTelegram'), network: t('errNetwork') }[res.error];
+    setJoinErr(reason || `${t('pmJoinFailed')} (${res.error || res.message || 'error'})`);
   }
 
   const switchLang = (v) => { store.setSettings({ lang: v }); store.pushPrefs(v); };
@@ -168,6 +172,12 @@ export default function PartnerHome() {
       <Section title={t('settingsTitle')}>
         <div className="label mb-2">{t('language')}</div>
         <Segmented value={lang} onChange={switchLang} options={[{ value: 'en', label: 'English' }, { value: 'ru', label: 'Русский' }]} />
+        <div className="label mb-2 mt-4">{t('botServer')}</div>
+        <input className="input text-sm" value={state.settings.apiUrl} placeholder="https://petal-bot.you.workers.dev"
+          onChange={(e) => store.setSettings({ apiUrl: e.target.value.trim() })} onBlur={() => store.refreshRemote()} />
+        <div className={`mt-1 text-xs font-bold ${remote.status === 'ok' ? 'text-emerald-600 dark:text-emerald-400' : 'text-muted'}`}>
+          {remote.status === 'ok' ? `✓ ${t('serverOk')}` : `○ ${t('serverOff')}${apiBase(state.settings) ? (remote.error ? ` (${remote.error})` : '') : ` (${t('errNoApi')})`}`}
+        </div>
         {linked && (
           <button type="button" className="btn-ghost mt-4 w-full text-sm" onClick={async () => {
             if (await confirmDialog(t('pmUnlinkConfirm'))) { await store.unlinkRemote(); haptic.warn(); }

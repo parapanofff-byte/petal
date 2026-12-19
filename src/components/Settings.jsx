@@ -88,7 +88,7 @@ export default function Settings() {
           onChange={(e) => store.setSettings({ apiUrl: e.target.value.trim() })} onBlur={() => store.refreshRemote()} />
         <div className="mt-1 text-xs text-muted">{t('botServerHint')}</div>
         <div className={`mt-2 text-xs font-bold ${remote.status === 'ok' ? 'text-emerald-600 dark:text-emerald-400' : 'text-muted'}`}>
-          {remote.status === 'ok' ? `✓ ${t('serverOk')}` : `○ ${t('serverOff')}${apiBase(s) ? '' : ` (${t('errNoApi')})`}`}
+          {remote.status === 'ok' ? `✓ ${t('serverOk')}` : `○ ${t('serverOff')}${apiBase(s) ? (remote.error ? ` (${remote.error})` : '') : ` (${t('errNoApi')})`}`}
         </div>
         <div className="mt-3 divide-y divide-line">
           <Row label={t('shareSymptoms')} hint={t('shareSymptomsHint')}>

@@ -12,12 +12,24 @@ import { buildSyncBody } from './sync.js';
 
 const StoreCtx = createContext(null);
 
+/** Server address handed over by the bot's button: …/petal/?api=https://petal-bot.….workers.dev */
+function apiFromLaunchUrl() {
+  try {
+    const v = new URLSearchParams(window.location.search).get('api');
+    return v && /^https:\/\/[a-z0-9.-]+$/i.test(v) ? v : null;
+  } catch { return null; }
+}
+
 function initialState() {
-  const local = loadLocal();
-  if (local) return local;
-  const u = tgUser();
-  const lang = (u?.language_code || navigator.language || 'en').startsWith('ru') ? 'ru' : 'en';
-  return defaultState({ lang, name: u?.first_name || '' });
+  let state = loadLocal();
+  if (!state) {
+    const u = tgUser();
+    const lang = (u?.language_code || navigator.language || 'en').startsWith('ru') ? 'ru' : 'en';
+    state = defaultState({ lang, name: u?.first_name || '' });
+  }
+  const api = apiFromLaunchUrl();
+  if (api && state.settings.apiUrl !== api) state = { ...state, settings: { ...state.settings, apiUrl: api } };
+  return state;
 }
 
 export function StoreProvider({ children }) {
